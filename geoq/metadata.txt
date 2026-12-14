@@ -1,5 +1,5 @@
 [general]
-name=GeoQ
+name=GeoQ V2
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
 description=Automatización del procesamiento de cálculo de la escorrentía superficial con el método de Número de Curva
@@ -24,7 +24,7 @@ server=False
 
 changelog=2.9
     - Compatible con QGIS 4 (Qt6) y QGIS 3 (desde 3.34).
-    - Corregidos los valores de Número de Curva de los códigos de cobertura 440 (grupos C y D, CHA II y III) y 550 (grupo D, CHA I, II y III).
+    - Revisión de la tabla de Número de Curva: código 440 (grupos C y D) según la tabla del SCS (TR-55) para áreas residenciales de 1/4 acre; código 550 (grupo D); y valores de CHA I y III de los códigos 430, 450, 460, 480, 490, 530, 540 y 560 ajustados a la conversión estándar desde CHA II (Chow et al., 1994).
     - Se puede elegir el campo que contiene los códigos de suelo y de cobertura; el grupo hidrológico admite 1 a 4 o A a D.
     - Mensajes claros cuando falta la precipitación, se cargan dos, o hay códigos que no figuran en las tablas.
     - Donde la lluvia es 0 (píxeles sin precipitación), Q, F y los coeficientes CE, CF y CIo valen 0.

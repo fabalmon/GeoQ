@@ -77,7 +77,8 @@ def _cambio_esperado(clave, campo, antes):
     """Diferencias buscadas respecto de GeoQ 2.8."""
     cod_nc, pp = clave.split('|')
     # Valores de Número de Curva corregidos en la versión 2.9
-    if cod_nc in ('443', '444', '554'):
+    if cod_nc in ('431', '443', '444', '451', '463', '481', '483', '492',
+                  '531', '541', '554', '561', '562', '563', '564'):
         return True
     # Con lluvia 0 la versión 2.8 dejaba CE vacío y CIo en 100; ahora valen 0
     return float(pp) == 0 and campo in ('CE', 'CIo')

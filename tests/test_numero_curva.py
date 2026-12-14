@@ -40,14 +40,43 @@ def test_ejemplo_del_manual():
         77, 86, 91, 94]
 
 
-def test_valores_corregidos_440_y_550():
-    """Valores indicados por el autor para la versión 2.9."""
-    assert nc.TABLA_NC[440] == (40, 61, 78, 56, 75, 87, 67, 77, 84,
-                                74, 83, 91)
+def test_valores_corregidos_2_9():
+    """Valores revisados en la versión 2.9."""
+    assert nc.TABLA_NC[440] == (40, 61, 78, 56, 75, 87, 67, 83, 92,
+                                74, 87, 94)
     assert nc.TABLA_NC[550] == (80, 91, 96, 80, 91, 96, 81, 91, 96,
                                 82, 92, 97)
-    assert nc.numero_curva(4, 440, 1) == 83   # Cod_NC 444, CHA II
+    assert nc.TABLA_NC[560] == (77, 89, 95, 83, 92, 96, 87, 94, 97,
+                                89, 95, 98)
+    assert nc.numero_curva(4, 440, 1) == 87   # Cod_NC 444, CHA II
     assert nc.numero_curva(4, 550, 2) == 97   # Cod_NC 554, CHA III
+
+
+def _nc_seco(nc2):
+    return 4.2 * nc2 / (10 - 0.058 * nc2)
+
+
+def _nc_humedo(nc2):
+    return 23 * nc2 / (10 + 0.13 * nc2)
+
+
+def test_conversion_entre_condiciones():
+    """CHA I y III corresponden a CHA II (Chow et al., 1994), con +-1."""
+    for codigo in nc.TABLA_NC:
+        for suelo in (1, 2, 3, 4):
+            seco, medio, humedo = (
+                nc.numero_curva(suelo, codigo, cha) for cha in (0, 1, 2))
+            if medio == 100:
+                continue
+            assert abs(seco - _nc_seco(medio)) <= 1, (codigo, suelo)
+            assert abs(humedo - _nc_humedo(medio)) <= 1, (codigo, suelo)
+
+
+def test_nc_crece_con_el_grupo_hidrologico():
+    """En CHA II el NC no disminuye de A a D."""
+    for codigo in nc.TABLA_NC:
+        valores = [nc.numero_curva(s, codigo, 1) for s in (1, 2, 3, 4)]
+        assert valores == sorted(valores), codigo
 
 
 @pytest.mark.parametrize('valor, esperado', [
