@@ -3,7 +3,7 @@ name=GeoQ V2
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
 description=Surface runoff calculation with the SCS Curve Number method (Automatización del cálculo de la escorrentía superficial con el método del Número de Curva)
-version=2.9
+version=2.9.1
 author=Fabio Alejandro Montealegre Medina- Fernanda Julia Gaspari
 email=fabio.montealegre@agro.unlp.edu.ar
 
@@ -22,7 +22,9 @@ experimental=False
 deprecated=False
 server=False
 
-changelog=2.9
+changelog=2.9.1
+    - Corrección menor para que el control de compatibilidad Qt6 de plugins.qgis.org no marque avisos (código usado solo en QGIS 3.34 y 3.36). Sin cambios en los cálculos.
+    2.9
     - Compatible con QGIS 4 (Qt6) y QGIS 3 (desde 3.34).
     - Revisión de la tabla de Número de Curva: código 440 (grupos C y D) según la tabla del SCS (TR-55) para áreas residenciales de 1/4 acre; código 550 (grupo D); y valores de CHA I y III de los códigos 430, 450, 460, 480, 490, 530, 540 y 560 ajustados a la conversión estándar desde CHA II (Chow et al., 1994).
     - Se puede elegir el campo que contiene los códigos de suelo y de cobertura; el grupo hidrológico admite 1 a 4 o A a D.
