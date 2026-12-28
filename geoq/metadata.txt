@@ -2,13 +2,13 @@
 name=GeoQ V2
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
-description=Automatización del procesamiento de cálculo de la escorrentía superficial con el método de Número de Curva
+description=Surface runoff calculation with the SCS Curve Number method (Automatización del cálculo de la escorrentía superficial con el método del Número de Curva)
 version=2.9
 author=Fabio Alejandro Montealegre Medina- Fernanda Julia Gaspari
 email=fabio.montealegre@agro.unlp.edu.ar
 
-about=La modelización de fenómenos hidrológicos permite calcular o cuantificar la cantidad de precipitación de una tormenta que se infiltra o escurre superficialmente, teniendo en cuenta sus características de uso y cobertura del suelo y textura edáfica. GeoQ realiza esta modelación implementado la metodología del Número de Curva (NC) del Soil Conservation Service.
-    Datos de entrada: límite del área de estudio, capa de grupo hidrológico de suelos, capa de cobertura vegetal y uso del suelo, y la precipitación del evento como valor único (mm) o como ráster. No requiere bibliotecas adicionales.
+about=GeoQ automates the calculation of storm surface runoff with the Curve Number (CN) method of the US Soil Conservation Service. It intersects a hydrologic soil group layer with a land cover / land use layer inside a study area, assigns the Curve Number for the selected antecedent moisture condition (AMC I, II or III) and computes, for each polygon, the potential retention (S), initial abstraction (Io), runoff (Q) and infiltration (F) in mm, and the runoff, infiltration and initial abstraction coefficients (in percent). Rainfall can be a single value (mm) or a raster. Results are loaded with their symbology, together with a summary of area, weighted CN, mean runoff and runoff volume. No extra Python libraries are required. The interface is in Spanish.
+    GeoQ calcula la escorrentía superficial de una tormenta con el método del Número de Curva (NC) del Soil Conservation Service, a partir del límite del área de estudio, una capa de grupo hidrológico de suelos, una capa de cobertura vegetal y uso del suelo, y la precipitación del evento (valor único en mm o ráster).
 
 tracker=https://github.com/fabalmon/GeoQ/issues
 repository=https://github.com/fabalmon/GeoQ
