@@ -2,6 +2,8 @@
 
 Automatización del cálculo de la escorrentía superficial con el método del Número de Curva, bajo entorno QGIS.
 
+GeoQ is a QGIS plugin that estimates surface runoff from a rainfall event using the SCS Curve Number method. It combines soil and land use layers with a rainfall depth or raster to map runoff and infiltration and calculate the total runoff volume. The interface is in Spanish.
+
 ## Descripción
 
 La modelización de fenómenos hidrológicos permite calcular o cuantificar la cantidad de precipitación de una tormenta que se infiltra o escurre superficialmente, teniendo en cuenta sus características de uso y cobertura del suelo y textura edáfica. GeoQ realiza esta modelación hidrológica superficial implementando la metodología del Número de Curva (NC) del Soil Conservation Service de Estados Unidos.
